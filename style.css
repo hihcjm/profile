@@ -1,0 +1,212 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Dark & pink palette */
+  --bg-primary: #2B2B2B;
+  --bg-card: #E0E0E0;
+  --accent: #F2A7B3;
+  --accent-hover: #E8899A;
+  --accent-light: rgba(242, 167, 179, 0.12);
+  --text-primary: #2D2A26;
+  --text-secondary: #9E9E9E;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.10);
+  --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.14);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --radius: 18px;
+  --radius-btn: 13px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: 484px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ===== Subtle animated gradient accent line ===== */
+.container::before {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--accent), #F5C6CE);
+  margin: 0 auto 0.85rem;
+  opacity: 0.8;
+}
+
+/* ===== Link Card ===== */
+.link-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius);
+  padding: 1.375rem 1.65rem;
+  display: flex;
+  align-items: center;
+  gap: 1.375rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+  animation: fadeUp 0.5s ease both;
+}
+
+.link-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.link-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.link-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Logo Image ===== */
+.link-card__logo {
+  width: 53px;
+  height: 53px;
+  border-radius: 13px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: var(--accent-light);
+  padding: 7px;
+}
+
+/* ===== Name Label ===== */
+.link-card__name {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Link Button ===== */
+.link-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0.7rem 1.65rem;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(242, 167, 179, 0.30);
+  transition: background-color var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.link-card__btn:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(242, 167, 179, 0.40);
+  transform: translateY(-1px);
+}
+
+.link-card__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(242, 167, 179, 0.25);
+}
+
+/* Arrow icon inside button */
+.link-card__btn::after {
+  content: '→';
+  margin-left: 0.55rem;
+  font-size: 1.1rem;
+  transition: transform var(--transition);
+}
+
+.link-card__btn:hover::after {
+  transform: translateX(3px);
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  .container {
+    gap: 0.975rem;
+  }
+
+  .link-card {
+    padding: 1.1rem 1.25rem;
+    gap: 1.1rem;
+    border-radius: 15px;
+  }
+
+  .link-card__logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    padding: 5px;
+  }
+
+  .link-card__btn {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.9rem;
+    border-radius: 11px;
+  }
+}
